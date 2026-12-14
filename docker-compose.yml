@@ -1,0 +1,18 @@
+services:
+  database-app:
+    build: .
+    container_name: aiot-database
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command: ["python", "-u", "mqtt_database.py"]
+
+  inference-app:
+    build: .
+    container_name: aiot-inference
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["python", "-u", "mqtt_server.py"]

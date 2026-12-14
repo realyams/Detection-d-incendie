@@ -1,0 +1,27 @@
+{
+  "model_name": "Extra_Trees",
+  "features": [
+    "temperature",
+    "rh",
+    "ws",
+    "rain"
+  ],
+  "target": "classes",
+  "class_mapping": {
+    "not fire": 0,
+    "fire": 1
+  },
+  "positive_class": "fire",
+  "source": "ABID (2026), Mendeley Data, DOI 10.17632/8rkd9cdgs5.1",
+  "test_metrics": {
+    "model": "Extra_Trees",
+    "accuracy": 0.8518518518518519,
+    "balanced_accuracy": 0.8519209883247353,
+    "precision_fire": 0.864,
+    "recall_fire": 0.8503937007874016,
+    "f1_fire": 0.8571428571428571,
+    "f1_macro": 0.8516483516483516,
+    "roc_auc": 0.9119264186804236
+  },
+  "limitation": "Classification of historical observations; not validated future-fire forecasting."
+}

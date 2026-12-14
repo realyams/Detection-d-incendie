@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "M2-I2A Detecteur Incendie AIoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 23.9, "left": 4.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -143.7,
+      "left": -130.2,
+      "attrs": { "temperature": "24", "humidity": "50" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "mq2", "top": 21.9, "left": -175.4, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "flamme_pot",
+      "top": 161.9,
+      "left": -153.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_verte",
+      "top": -40,
+      "left": 180,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 30,
+      "left": 175,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rouge",
+      "top": -40,
+      "left": 240,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 30,
+      "left": 235,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 120,
+      "left": 200,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_irq",
+      "top": 227,
+      "left": 192,
+      "attrs": { "color": "blue" }
+    }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:D4", "green", [ "v0" ] ],
+    [ "mq2:VCC", "esp:VIN", "red", [ "h0" ] ],
+    [ "mq2:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "mq2:AOUT", "esp:D34", "orange", [ "h0" ] ],
+    [ "flamme_pot:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "flamme_pot:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "flamme_pot:SIG", "esp:D35", "purple", [ "v0" ] ],
+    [ "led_verte:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:D25", "green", [ "v0" ] ],
+    [ "led_verte:C", "esp:GND.2", "black", [ "v0" ] ],
+    [ "led_rouge:A", "r2:1", "red", [ "v0" ] ],
+    [ "r2:2", "esp:D26", "red", [ "v0" ] ],
+    [ "led_rouge:C", "esp:GND.2", "black", [ "v0" ] ],
+    [ "buzzer1:2", "esp:D27", "yellow", [ "v0" ] ],
+    [ "buzzer1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "btn_irq:1.l", "esp:D14", "blue", [ "h0" ] ],
+    [ "btn_irq:2.l", "esp:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
